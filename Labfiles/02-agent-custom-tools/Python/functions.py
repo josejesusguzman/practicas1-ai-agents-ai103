@@ -33,7 +33,15 @@ TELESCOPE_RATES = _load_rates("data/telescope_rates.txt")
 PRIORITY_MULTIPLIERS = _load_rates("data/priority_multipliers.txt")
 
 # Determine the next visible astronomical event for a given location
+def next_visible_event(location: str) -> str:
+    today = int(datetime.now().strftime("%m%d"))
+    loc = location.lower().replace(" ", "_")
 
+    for name, event_type, date, date_str, locs in EVENTS:
+        if loc in locs and date >= today:
+            return json.dumps({"event": name, "type": event_type, "date": date_str, "visible_from": sorted(locs)})
+        
+    return json.dumps({"message": "No hay eventos posteriores"})
 
 # Calculate the cost of telescope observation time based on the tier, hours, and priority
 def calculate_observation_cost(telescope_tier: str, hours: float, priority: str) -> str:
