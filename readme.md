@@ -2,6 +2,8 @@
 
 Repositorio original: https://github.com/MicrosoftLearning/mslearn-ai-agents
 
+Este repositorio forma parte de la certificación AI-103: https://github.com/josejesusguzman/acordeon-ai-103
+
 Los ejercicios de este repositorio están diseñados para ofrecerte una experiencia práctica en la que explorarás tareas comunes que los desarrolladores realizan al crear agentes de IA en Azure.
 
 > **Nota**: Para completar los ejercicios, necesitarás una suscripción de Azure con permisos y cuota suficientes para aprovisionar los recursos de Azure y los modelos de IA generativa necesarios. Si aún no tienes una, puedes registrarte para obtener una [cuenta de Azure](https://azure.microsoft.com/free). Hay una opción de prueba gratuita para usuarios nuevos que incluye créditos durante los primeros 30 días.
