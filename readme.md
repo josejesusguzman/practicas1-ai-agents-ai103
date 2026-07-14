@@ -1,16 +1,18 @@
-# Develop AI Agents in Azure
+# Desarrolla agentes de IA en Azure
 
-The exercises in this repo are designed to provide you with a hands-on learning experience in which you'll explore common tasks that developers perform when building AI agents on Microsoft Azure.
+Repositorio original: https://github.com/MicrosoftLearning/mslearn-ai-agents
 
-> **Note**: To complete the exercises, you'll need an Azure subscription in which you have sufficient permissions and quota to provision the necessary Azure resources and generative AI models. If you don't already have one, you can sign up for an [Azure account](https://azure.microsoft.com/free). There's a free trial option for new users that includes credits for the first 30 days.
+Los ejercicios de este repositorio están diseñados para ofrecerte una experiencia práctica en la que explorarás tareas comunes que los desarrolladores realizan al crear agentes de IA en Azure.
 
-View the exercises in the [GitHub Pages site for this repo](https://go.microsoft.com/fwlink/?linkid=2310820).
+> **Nota**: Para completar los ejercicios, necesitarás una suscripción de Azure con permisos y cuota suficientes para aprovisionar los recursos de Azure y los modelos de IA generativa necesarios. Si aún no tienes una, puedes registrarte para obtener una [cuenta de Azure](https://azure.microsoft.com/free). Hay una opción de prueba gratuita para usuarios nuevos que incluye créditos durante los primeros 30 días.
 
-> **Note**: While you can complete these exercises on their own, they're designed to complement modules on [Microsoft Learn](https://learn.microsoft.com/training/paths/develop-ai-agents-on-azure/); in which you'll find a deeper dive into some of the underlying concepts on which these exercises are based.
+Consulta los ejercicios en el [sitio de GitHub Pages de este repositorio](https://go.microsoft.com/fwlink/?linkid=2310820).
 
-If you choose to run the code from applications in this repository locally, it will require Python 3.12+.
+> **Nota**: Aunque puedes completar estos ejercicios por tu cuenta, están diseñados para complementar los módulos de [Microsoft Learn](https://learn.microsoft.com/training/paths/develop-ai-agents-on-azure/); allí encontrarás un análisis más profundo de algunos de los conceptos subyacentes en los que se basan estos ejercicios.
 
-## Reporting issues
+Si eliges ejecutar el código de las aplicaciones de este repositorio localmente, requerirá Python 3.12+.
 
-If you encounter any problems in the exercises, please report them as **issues** in this repo.
+## Informar problemas
+
+Si encuentras algún problema en los ejercicios, infórmalo como **issues** en este repositorio.
 
