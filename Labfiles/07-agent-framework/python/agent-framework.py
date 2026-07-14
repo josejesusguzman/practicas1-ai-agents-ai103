@@ -3,7 +3,11 @@ import asyncio
 from pathlib import Path
 
 # Add references
-
+from agent_framework import tool, Agent
+from agent_framework.azure import AzureOpenAIResponsesClient
+from azure.identity import AzureCliCredential
+from pydantic import Field
+from typing import Annotated
 
 
 async def main():
@@ -25,14 +29,42 @@ async def main():
 async def process_expenses_data(prompt, expenses_data):
 
     # Create a client and initialize an agent with the tool and instructions
-    
-
-        # Use the agent to process the expenses data    
-
-
+    credential = AzureCliCredential()
+    async with (
+        Agent(
+            client=AzureOpenAIResponsesClient(
+                credential=credential,
+                deployment_name=os.getenv("MODEL_DEPLOYMENT_NAME"),
+                project_endpoint=os.getenv("PROJECT_ENDPOINT")
+            ),
+            instructions="""You are an AI assistant for expense claim submission.
+                    At the user's request, create an expense claim and use the 
+                    plug-in function to send an email to expenses@contoso.com 
+                    with the subject 'Expense Claim`and a body that contains 
+                    itemized expenses with a total.
+                    Then confirm to the user that you've done so. 
+                    Don't ask for any more information from the user, 
+                    just use the data provided to create the email.""",
+            tools=[submit_claim],
+        )as agent,
+    ):
+        # Use the agent to process the expenses data
+        try:
+            prompt_messages = [f"{prompt}: {expenses_data}"]
+            response = await agent.run(prompt_messages)
+            print(f"\n# Agente:\n{response}")
+        except Exception as e:
+            print(e)    
 
 # Create a tool function for the email functionality
-
+@tool(approval_mode="never_require")
+def submit_claim(
+    to: Annotated[str, Field(description="A quien enviar el correo")],
+    subject: Annotated[str, Field(description="El asunto del correo")],
+    body: Annotated[str, Field(description="El Cuerpo del correo")] ):
+    print("\nTo:", to)
+    print("Subject", subject)
+    print(body, "\n")
 
 
 if __name__ == "__main__":

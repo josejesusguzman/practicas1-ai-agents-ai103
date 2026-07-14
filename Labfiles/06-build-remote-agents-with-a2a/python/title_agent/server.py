@@ -18,19 +18,42 @@ host = os.environ["SERVER_URL"]
 port = os.environ["TITLE_AGENT_PORT"]
 
 # Define agent skills
-
+skills = [
+    AgentSkill(
+        id="generate_blog_title",
+        name="Generador de Titulos",
+        description="Genera titulos de blog basados en un tema",
+        tags=["title"],
+        example=[
+            "Puedes darme un titulo para este articulo?"
+        ]
+    )
+]
 
 # Create agent card
-
+agent_card = AgentCard(
+    name="Google Foundry title Agent",
+    description="Un agente inteligente generador de titulos. Puede generar titulos llamativos de un articulo",
+    url=f"http://{host}:{port}/",
+    version="1.0.0",
+    default_input_modes=["text"],
+    default_output_modes=["text"],
+    capabilities=AgentCapabilities(),
+    skills=skills
+)
 
 # Create agent executor
-
+agent_executor = create_foundry_agent_executor(agent_card)
 
 # Create request handler
-
+request_handler = DefaultRequestHandler(
+    agent_executor=agent_executor, task_store=InMemoryTaskStore()
+)
 
 # Create A2A application
-
+a2a_app = A2AStarletteApplication(
+    agent_card=agent_card, http_handler=request_handler
+)
 
 # Get routes
 routes = a2a_app.routes()
